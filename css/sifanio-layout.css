@@ -334,3 +334,15 @@ body {
     -webkit-line-clamp: 1;
   }
 }
+
+.sifanio-home #recent-posts .recent-post-item:not(:has(.post_cover)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#page-header #nav #toggle-menu .site-page {
+  display: inline-grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  cursor: pointer;
+}

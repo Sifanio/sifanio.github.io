@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>非计算机专业怎么学大模型 · 四周入门与专业应用 | Sifanio · 技术笔记与创作</title><meta name="author" content="姚思凡"><meta name="copyright" content="姚思凡"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="给非计算机专业同学的无代码入门计划，包含 B 站课程、专业案例和核查方法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="非计算机专业怎么学大模型 · 四周入门与专业应用">
+<meta property="og:url" content="https://sifanio.github.io/2026/12/06/ai-literacy-for-non-cs/index.html">
+<meta property="og:site_name" content="Sifanio · 技术笔记与创作">
+<meta property="og:description" content="给非计算机专业同学的无代码入门计划，包含 B 站课程、专业案例和核查方法。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://sifanio.github.io/img/avatar.png">
+<meta property="article:published_time" content="2026-12-06T02:05:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T07:39:07.828Z">
+<meta property="article:author" content="姚思凡">
+<meta property="article:tag" content="学习路线">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://sifanio.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "非计算机专业怎么学大模型 · 四周入门与专业应用",
+  "url": "https://sifanio.github.io/2026/12/06/ai-literacy-for-non-cs/",
+  "image": "https://sifanio.github.io/img/avatar.png",
+  "datePublished": "2026-12-06T02:05:00.000Z",
+  "dateModified": "2026-12-06T07:39:07.828Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "姚思凡",
+      "url": "https://sifanio.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://sifanio.github.io/2026/12/06/ai-literacy-for-non-cs/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+
+
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+
+
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+
+
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '非计算机专业怎么学大模型 · 四周入门与专业应用',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/blog-search.css?v=1"><link rel="stylesheet" href="/css/sifanio-layout.css?v=2"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/fanbuddy/"><i class="fa-fw fas fa-robot"></i><span> FanBuddy 工作台</span></a></div><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/videos/"><i class="fa-fw fas fa-video"></i><span> 视频</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Sifanio · 技术笔记与创作</span></a><a class="nav-page-title" href="/"><span class="site-name">非计算机专业怎么学大模型 · 四周入门与专业应用</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/fanbuddy/"><i class="fa-fw fas fa-robot"></i><span> FanBuddy 工作台</span></a></div><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/videos/"><i class="fa-fw fas fa-video"></i><span> 视频</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">非计算机专业怎么学大模型 · 四周入门与专业应用</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-06T02:05:00.000Z" title="发表于 2026-12-06 10:05:00">2026-12-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-06T07:39:07.828Z" title="更新于 2026-12-06 15:39:07">2026-12-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">学习路线</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>从本专业的一件小事入手，比如读懂一篇论文、比较两份报告或把实验记录整理成表。四周内反复做同类任务，比较节省的时间、需要返工的地方，以及哪些判断必须由自己做。</p>
+<p>计划<strong>每周 3 小时，共约 12 小时</strong>，只需要能使用网页端对话工具、浏览器和文档或表格软件。视频按指定主题选看，剩下的时间留给练习和核对。</p>
+<h2 id="先弄懂四个概念"><a href="#先弄懂四个概念" class="headerlink" title="先弄懂四个概念"></a>先弄懂四个概念</h2><ul>
+<li><strong>大语言模型</strong>会根据收到的上下文生成文字。回答是否流畅和事实是否正确是两回事。</li>
+<li><strong>提示词</strong>是你对任务的说明。写清材料范围、要完成的任务、输出格式和判断标准，比堆很多角色设定实用。</li>
+<li><strong>资料问答</strong>是让模型依据你提供的文本总结、对照或找出处。完成后请回到原文件核对引文、页码和数据。</li>
+<li><strong>智能体（Agent）</strong>可以在授权范围内调用工具执行多个步骤。适合先从查找公开资料、整理待办等低风险流程开始。</li>
+</ul>
+<h2 id="大模型能帮本专业做什么"><a href="#大模型能帮本专业做什么" class="headerlink" title="大模型能帮本专业做什么"></a>大模型能帮本专业做什么</h2><table>
+<thead>
+<tr>
+<th>专业方向</th>
+<th>可以尝试的任务</th>
+<th>交付前要核对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文史哲、法学、公共管理</td>
+<td>按观点和论据做读书卡，比较两篇论文的异同，对照公开政策文本的条款</td>
+<td>原文措辞、页码、出处和政策版本。法律效力需查原始发布渠道</td>
+</tr>
+<tr>
+<td>商科、经济、管理</td>
+<td>整理公开年报要点、生成访谈提纲、解释表格指标和计算口径</td>
+<td>报告年份、币种和单位，用表格重新计算关键数字</td>
+</tr>
+<tr>
+<td>教育、外语</td>
+<td>改写同一段材料的难度、设计课堂提问、对照译文和语法用法</td>
+<td>学习目标、例句语义、题目答案与难度</td>
+</tr>
+<tr>
+<td>新闻、设计、艺术</td>
+<td>整理调研素材、比较叙事结构、生成多个文案方案和采访提纲</td>
+<td>信息可核实性，人物和品牌素材的使用权限</td>
+</tr>
+<tr>
+<td>理工、农学</td>
+<td>把公开实验资料整理成变量表、比较方法假设、拟定复现实验记录模板</td>
+<td>单位、实验条件、边界和原始数据，核对模型是否把推断写成结论</td>
+</tr>
+<tr>
+<td>医学、护理</td>
+<td>用教材或公开指南做术语解释和复习卡，检索术语对应章节</td>
+<td>逐条查教材或指南，课堂练习使用公开材料。真实病例和临床决定按专业规范处理</td>
+</tr>
+</tbody></table>
+<h2 id="四周课程与时间安排"><a href="#四周课程与时间安排" class="headerlink" title="四周课程与时间安排"></a>四周课程与时间安排</h2><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>选看的 B 站课程</th>
+<th>练习与验收</th>
+<th>建议时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 周 · 看懂能力边界</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1dfEL6XEm7/">吴恩达 · 面向所有人的生成式 AI</a>选看工作原理、阅读、写作和能力局限</td>
+<td>给模型一段公开教材，分别让它概括和举例。用原文标出哪些是事实、哪些是解释。</td>
+<td>视频 50 分钟，练习与复盘 130 分钟</td>
+</tr>
+<tr>
+<td>第 2 周 · 写清任务和格式</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1NJLT6qEdL/">吴恩达 · 给所有人的 AI 提示词</a>选看给上下文与反馈迭代的内容</td>
+<td>选一个专业任务，分别试一句简单要求和带依据、格式的提示。对照两次结果，记录差异。</td>
+<td>视频 45 分钟，练习与复盘 135 分钟</td>
+</tr>
+<tr>
+<td>第 3 周 · 用材料回答并核对</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Uw4m1R7E7/">李宏毅 · 生成式 AI 导论</a>选看提供更多资讯、拆解问题与使用工具</td>
+<td>选两份公开材料，做一张三列比较表。给每条结论标出材料位置，并写出一条目前无法回答的问题。</td>
+<td>视频 55 分钟，练习与复盘 125 分钟</td>
+</tr>
+<tr>
+<td>第 4 周 · 完成专业小项目</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1dfEL6XEm7/">吴恩达 · 面向所有人的生成式 AI</a>选看任务分析、工作流程和负责任 AI</td>
+<td>交付一页专业简报、复习包或方法对照表。附原始链接、两处核查记录和修订说明。</td>
+<td>视频 30 分钟，项目与复盘 150 分钟</td>
+</tr>
+</tbody></table>
+<p>B 站中的吴恩达视频是字幕整理或译制版本，课程背景可对照 <a target="_blank" rel="noopener" href="https://www.deeplearning.ai/courses/generative-ai-for-everyone/">DeepLearning.AI 原课程</a>。李宏毅课程可对照 <a target="_blank" rel="noopener" href="https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php">2024 春季课程主页</a>。</p>
+<h2 id="一个可直接套用的练习"><a href="#一个可直接套用的练习" class="headerlink" title="一个可直接套用的练习"></a>一个可直接套用的练习</h2><p>假设你要比较两篇本专业论文，可以把两篇<strong>有权使用</strong>的摘要标成 A 和 B，按以下方式请求模型协助。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">我需要对照两份材料。只依据我提供的 A 和 B，</span><br><span class="line">分别整理研究问题、样本或数据、方法、主要发现与局限。</span><br><span class="line">输出对比表，每条结论注明来自 A 或 B 的哪个段落。</span><br><span class="line">材料没有说明的内容写“未提供”。</span><br><span class="line">最后列出三条需要我翻回原文核对的问题。</span><br></pre></td></tr></table></figure>
+
+<p>收到结果后，先回看原文的样本量、研究对象与结论措辞，再记录一处你自己改动的地方。做课程作业或论文时，按老师和学校的要求说明 AI 的使用情况。涉及访谈原文、患者信息、学生成绩或未公开研究数据时，使用公开数据或经过许可和脱敏的替代材料。</p>
+<p>四周结束时，可以用三个问题自测。你能否讲清 AI 具体做了哪一步？能否找到支持每条主要结论的原始来源？能否说出哪一处是你根据专业知识改正的？能留下这三类证据，就已经完成了一次可复用的专业应用练习。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://sifanio.github.io">姚思凡</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://sifanio.github.io/2026/12/06/ai-literacy-for-non-cs/">https://sifanio.github.io/2026/12/06/ai-literacy-for-non-cs/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://sifanio.github.io" target="_blank">Sifanio · 技术笔记与创作</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">学习路线</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/06/java-llm-agent-roadmap/" title="Java、Python 大模型与 Agent 开发学习路线"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Java、Python 大模型与 Agent 开发学习路线</div></div><div class="info-2"><div class="info-item-1">Java 后端、Python 大模型应用和 Agent 开发，分别解决服务怎么写、模型怎么接入、模型怎么调用工具。可以单独学，也可以围绕一个项目逐步串起来。这份路线根据黑马程序员、跟李沐学 AI、Datawhale 等在 B 站分享的课程整理。下文的时间是选看相关章节并动手完成练习的估算。    目标 起点 建议投入 第一件作品    Java 后端 零基础 10 周，每周 8–12 小时，共 80–120 小时 带数据库和测试的选课或图书管理接口   Python 大模型应用 零基础 8 周，每周 7–10 小时，共 56–80 小时 附出处和评测记录的课程资料问答   Agent 开发 会 Python、HTTP 和调用模型 API 再学 6 周，每周 7–10 小时，共 42–60 小时 能调用白名单工具、可暂停审批的资料助手   路线一 · Java 后端   阶段 时间 学什么与做什么 B 站课程    Java 基础 第 1–3 周 编译运行、控制流、数组与方法、面向对象、集合、异常、文件。做一个命令行选课管理器，练习保存记录和处理输入错误。 黑马程序员 · Java...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/06/java-llm-agent-roadmap/" title="Java、Python 大模型与 Agent 开发学习路线"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-06</div><div class="info-item-2">Java、Python 大模型与 Agent 开发学习路线</div></div><div class="info-2"><div class="info-item-1">Java 后端、Python 大模型应用和 Agent 开发，分别解决服务怎么写、模型怎么接入、模型怎么调用工具。可以单独学，也可以围绕一个项目逐步串起来。这份路线根据黑马程序员、跟李沐学 AI、Datawhale 等在 B 站分享的课程整理。下文的时间是选看相关章节并动手完成练习的估算。    目标 起点 建议投入 第一件作品    Java 后端 零基础 10 周，每周 8–12 小时，共 80–120 小时 带数据库和测试的选课或图书管理接口   Python 大模型应用 零基础 8 周，每周 7–10 小时，共 56–80 小时 附出处和评测记录的课程资料问答   Agent 开发 会 Python、HTTP 和调用模型 API 再学 6 周，每周 7–10 小时，共 42–60 小时 能调用白名单工具、可暂停审批的资料助手   路线一 · Java 后端   阶段 时间 学什么与做什么 B 站课程    Java 基础 第 1–3 周 编译运行、控制流、数组与方法、面向对象、集合、异常、文件。做一个命令行选课管理器，练习保存记录和处理输入错误。 黑马程序员 · Java...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">姚思凡</div><div class="author-info-description">Java、数据库和数据分析笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%BC%84%E6%87%82%E5%9B%9B%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-number">1.</span> <span class="toc-text">先弄懂四个概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%B8%AE%E6%9C%AC%E4%B8%93%E4%B8%9A%E5%81%9A%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">大模型能帮本专业做什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E5%91%A8%E8%AF%BE%E7%A8%8B%E4%B8%8E%E6%97%B6%E9%97%B4%E5%AE%89%E6%8E%92"><span class="toc-number">3.</span> <span class="toc-text">四周课程与时间安排</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%9B%B4%E6%8E%A5%E5%A5%97%E7%94%A8%E7%9A%84%E7%BB%83%E4%B9%A0"><span class="toc-number">4.</span> <span class="toc-text">一个可直接套用的练习</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/ai-literacy-for-non-cs/" title="非计算机专业怎么学大模型 · 四周入门与专业应用">非计算机专业怎么学大模型 · 四周入门与专业应用</a><time datetime="2026-12-06T02:05:00.000Z" title="发表于 2026-12-06 10:05:00">2026-12-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/06/java-llm-agent-roadmap/" title="Java、Python 大模型与 Agent 开发学习路线">Java、Python 大模型与 Agent 开发学习路线</a><time datetime="2026-12-06T02:00:00.000Z" title="发表于 2026-12-06 10:00:00">2026-12-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/07/%E6%84%8F%E5%A2%83%E8%A7%86%E9%A2%91%E4%B8%93%E6%A0%8F%E4%B8%8A%E7%BA%BF/" title="🎬 意境视频专栏上线：四部原创短片"><img src="/img/video-column-cover.svg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="🎬 意境视频专栏上线：四部原创短片"/></a><div class="content"><a class="title" href="/2026/10/07/%E6%84%8F%E5%A2%83%E8%A7%86%E9%A2%91%E4%B8%93%E6%A0%8F%E4%B8%8A%E7%BA%BF/" title="🎬 意境视频专栏上线：四部原创短片">🎬 意境视频专栏上线：四部原创短片</a><time datetime="2026-10-07T08:10:00.000Z" title="发表于 2026-10-07 16:10:00">2026-10-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/27/MySQL%E8%AF%BE%E7%A8%8B%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93/" title="MySQL 课程知识分章总结"><img src="/img/mysql-course-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MySQL 课程知识分章总结"/></a><div class="content"><a class="title" href="/2026/09/27/MySQL%E8%AF%BE%E7%A8%8B%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93/" title="MySQL 课程知识分章总结">MySQL 课程知识分章总结</a><time datetime="2026-09-27T15:30:00.000Z" title="发表于 2026-09-27 23:30:00">2026-09-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/27/MySQL%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B001-%E5%A2%9E%E5%88%A0%E6%94%B9%E6%9F%A5/" title="MySQL 学习笔记 01：增删改查"><img src="https://picsum.photos/seed/blog3/800/450" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MySQL 学习笔记 01：增删改查"/></a><div class="content"><a class="title" href="/2026/09/27/MySQL%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B001-%E5%A2%9E%E5%88%A0%E6%94%B9%E6%9F%A5/" title="MySQL 学习笔记 01：增删改查">MySQL 学习笔记 01：增删改查</a><time datetime="2026-09-27T13:30:00.000Z" title="发表于 2026-09-27 21:30:00">2026-09-27</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2024 - 2026 By 姚思凡</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"data-lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'Sifanio/sifanio.github.io',
+      'data-repo-id': 'R_kgDOLBKY1Q',
+      'data-category-id': 'DIC_kwDOLBKY1c4DGe7Y',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script type="module" src="/js/blog-search.js?v=1"></script><script type="module" src="/js/sifanio-layout.js?v=1"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
