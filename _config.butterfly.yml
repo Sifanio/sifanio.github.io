@@ -72,8 +72,10 @@ search:
 inject:
   head:
     - '<link rel="stylesheet" href="/css/blog-search.css?v=1">'
+    - '<link rel="stylesheet" href="/css/sifanio-layout.css?v=1">'
   bottom:
     - '<script type="module" src="/js/blog-search.js?v=1"></script>'
+    - '<script type="module" src="/js/sifanio-layout.js?v=1"></script>'
 
 # 文章目录
 toc:
