@@ -72,7 +72,7 @@ search:
 inject:
   head:
     - '<link rel="stylesheet" href="/css/blog-search.css?v=1">'
-    - '<link rel="stylesheet" href="/css/sifanio-layout.css?v=1">'
+    - '<link rel="stylesheet" href="/css/sifanio-layout.css?v=2">'
   bottom:
     - '<script type="module" src="/js/blog-search.js?v=1"></script>'
     - '<script type="module" src="/js/sifanio-layout.js?v=1"></script>'
@@ -91,7 +91,7 @@ post_copyright:
   enable: true
   decode: false
   copyright_author: 姚思凡
-  copyright_link: https://yaosifan2023.github.io
+  copyright_link: https://sifanio.github.io
   license: CC BY-NC-SA 4.0
   license_link: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
@@ -122,7 +122,7 @@ comments:
   use: Giscus
 
 giscus:
-  repo: yaosifan2023/yaosifan2023.github.io
+  repo: Sifanio/sifanio.github.io
   repo_id: R_kgDOLBKY1Q
   category_id: DIC_kwDOLBKY1c4DGe7Y # Announcements 分类
   light_theme: light
