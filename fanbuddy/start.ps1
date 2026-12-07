@@ -13,8 +13,29 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 $venv = Join-Path $PSScriptRoot '.venv'
 $localPython = Join-Path $venv 'Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $localPython)) {
-    python -m venv $venv
+    $versionCheck = 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'
+    $useLauncher = $false
+    if (Get-Command py.exe -ErrorAction SilentlyContinue) {
+        & py.exe -3 -c $versionCheck 2>$null
+        $useLauncher = $LASTEXITCODE -eq 0
+    }
+    if ($useLauncher) {
+        & py.exe -3 -m venv $venv
+    } else {
+        if (-not (Get-Command python.exe -ErrorAction SilentlyContinue)) {
+            throw 'Install Python 3.10 or newer and add it to PATH, then start FanBuddy again.'
+        }
+        & python.exe -c $versionCheck
+        if ($LASTEXITCODE -ne 0) {
+            throw 'FanBuddy requires Python 3.10 or newer. Install a supported version and reopen PowerShell.'
+        }
+        & python.exe -m venv $venv
+    }
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+& $localPython -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'
+if ($LASTEXITCODE -ne 0) {
+    throw 'The existing .venv uses an unsupported Python version. Re-extract FanBuddy to a new folder and start it again.'
 }
 & $localPython -m pip show fastapi uvicorn *> $null
 if ($LASTEXITCODE -ne 0) {

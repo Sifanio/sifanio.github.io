@@ -4,10 +4,10 @@ FanBuddy 是一个中文 AI 工作台原型。首页使用原生 HTML、CSS 和 
 
 ## 启动
 
-在 PowerShell 中执行以下命令，首次运行会创建虚拟环境并安装依赖。
+安装 Python 3.10 或更新版本。在包含 start.ps1 的 FanBuddy 文件夹打开 PowerShell 并执行下面的命令，首次运行会创建虚拟环境并安装依赖。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\start.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
 打开 http://127.0.0.1:8765/。本地 API 文档位于 http://127.0.0.1:8765/docs。
@@ -25,7 +25,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\start.ps1
 可在另一个 PowerShell 窗口运行以下命令，用独立浏览器配置打开工作台。该配置和磁盘缓存都放在项目的 `cache` 目录下。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\preview.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\preview.ps1
 ```
 
 ## 智谱 API
@@ -37,7 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\preview.ps1
 更换密钥时，在 PowerShell 中运行以下命令。脚本会隐藏输入。保存后重启本地服务。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\set-zhipu-key.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\set-zhipu-key.ps1
 ```
 
 ## 会话上下文与技能
@@ -55,7 +55,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\set-zhipu-key.ps
 
 服务采用单个 FastAPI 进程，`app.py` 提供 HTTP 路由与 SSE 事件，`conversations.py` 处理会话和 SQLite 事务，`zhipu.py` 负责模型请求。网页通过 `POST /api/chat/stream` 接收 `meta`、`delta`、`done` 或 `error` 事件。兼容已有的 `POST /api/chat` 整段返回接口。
 
-对话完整生成后才写入历史。模型中断时保留输入，方便重试。项目定位为通用办公工作台，使用 D 盘的 SQLite 存储。
+对话完整生成后才写入历史。模型中断时保留输入，方便重试。项目定位为通用办公工作台，使用项目目录下的 SQLite 存储。
 
 - 左侧「最近会话」显示最近三条。会话右侧的「⋯」菜单支持重命名和删除，名称会随本地会话保存。
 - 默认开发端口为 8765。已有预览占用该端口时，可在启动命令末尾加 `-Port 8766`，然后打开 http://127.0.0.1:8766/。
@@ -64,6 +64,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\FanBuddy\set-zhipu-key.ps
 
 打开输入框右侧的模型菜单，选择「新增模型服务」。可选智谱、阿里云百炼、DeepSeek、Kimi、硅基流动、OpenAI、OpenRouter、Google Gemini、Groq 或自定义。检查预填地址、输入服务名称和 API Key，验证后可搜索模型并勾选需要添加的选项。阿里云百炼使用所填地域的模型目录，其他 OpenAI 兼容服务使用 `GET /models`。选择支持流式 `POST /chat/completions` 的模型可用于对话。
 
-模型服务的密钥使用当前 Windows 用户的 DPAPI 加密后记录在 D 盘 SQLite 数据库里。远程接口使用 HTTPS，本机回环接口也支持 HTTP。
+模型服务的密钥使用当前 Windows 用户的 DPAPI 加密后记录在项目目录下的 SQLite 数据库里。远程接口使用 HTTPS，本机回环接口也支持 HTTP。
 
 模型菜单中的「×」可逐个删除自定义模型。删除某个服务最后一个模型时，该服务的已保存密钥也一并移除。已有对话保留。

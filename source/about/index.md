@@ -18,11 +18,11 @@ comments: false
 ### 关于本站
 
 - 本站基于 [Hexo](https://hexo.io) + [Butterfly](https://butterfly.js.org) 主题构建
-- 托管于 GitHub Pages，源码[在这里](https://github.com/yaosifan2023)
+- 托管于 GitHub Pages，源码[在这里](https://github.com/Sifanio)
 
 ### 联系我
 
 - 📧 Email: 2214059225@qq.com
-- 🐙 GitHub: [@yaosifan2023](https://github.com/yaosifan2023)
+- 🐙 GitHub: [@Sifanio](https://github.com/Sifanio)
 
 > 保持学习，保持热爱。
