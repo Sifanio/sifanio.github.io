@@ -25,7 +25,7 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 .tables .schema-name{flex:1;overflow-wrap:anywhere}.tables .open-table{padding:2px 6px;font:11px system-ui;border-radius:5px}
 .column-list{padding:0 12px 6px 28px;list-style:none;margin:0}.column-list li{display:flex;justify-content:space-between;gap:6px;padding:4px 0;font:11px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
 .column-list code{color:var(--ink)}.db-label{padding:8px 13px;font:12px Consolas,monospace;color:var(--muted)}
-.editor,.CodeMirror{height:280px}
+.editor,.CodeMirror{height:clamp(420px,55vh,720px)}
 .result-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:7px 13px;border-bottom:1px solid var(--line);background:#f0f5ee}
 .result-tabs[hidden]{display:none}.result-tabs button{padding:4px 10px;font-size:12px}.result-tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
 .output th,.output td{border-right:1px solid var(--line);padding:7px 11px}.output th:last-child,.output td:last-child{border-right:none}
@@ -33,14 +33,25 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 .output .numeric{text-align:right;font-variant-numeric:tabular-nums}.output .null{color:#677b72;font-style:italic}.output tbody tr:hover td{background:#e4efe6}
 .CodeMirror-hints{background:#fbfdf9;border:1px solid #c0d4c5;box-shadow:0 5px 16px #24433223;font:13px Consolas,monospace}
 .CodeMirror-hint{padding:4px 8px;color:#243c33}.CodeMirror-hint-active{background:var(--green);color:white}
-@media(max-width:740px){.layout{grid-template-columns:1fr}.sidebar h2{padding:10px 13px}.editor,.CodeMirror{height:240px}}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.sidebar h2{padding:10px 13px}.editor,.CodeMirror{height:clamp(320px,50vh,520px)}}
 .comments{margin-top:22px;padding:18px}.comments p{font-size:.86rem}.giscus{margin-top:14px}
+.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.guide-button{display:inline-block;margin-top:9px;padding:9px 14px;border:1px solid #a9c1b3;border-radius:8px;background:var(--panel);color:var(--green);font-weight:650;text-decoration:none;white-space:nowrap}
+.guide-button:hover{background:var(--wash)}
+.guide-dialog{padding:0;width:min(1440px,calc(100% - 28px));max-width:none;max-height:calc(100% - 28px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
+.guide-dialog::backdrop{background:rgb(23 47 37 / .64)}
+.guide-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.guide-actions{display:flex;align-items:center;gap:12px}.guide-actions a{font-size:.86rem}
+.guide-dialog img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
 <header><div><a href="/">← Sifanio 博客</a><span>SQLite · 浏览器本地执行</span></div></header>
 <main>
-<section class="intro"><h1>Online SQL</h1><p>用上市公司财务样本练习查询、联表、ROE 排名和预警分析。</p></section>
+<section class="intro">
+<div><h1>Online SQL</h1><p>用上市公司财务样本练习查询、联表、ROE 排名和预警分析。</p></div>
+<a class="guide-button" href="./guide.webp" id="open-guide" aria-haspopup="dialog" aria-controls="guide-dialog">使用指南</a>
+</section>
 <div class="layout">
 <aside class="panel sidebar" aria-label="数据库结构">
 <h2>数据库</h2><div class="db-label">▣ main · SQLite</div><div class="tables" id="tables"></div>
@@ -79,6 +90,16 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 </section>
 <noscript><p class="notice">请启用 JavaScript 以运行 SQL。</p></noscript>
 </main>
+<dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title">
+<div class="guide-header">
+<h2 id="guide-title">Online SQL 使用指南</h2>
+<div class="guide-actions">
+<a href="./guide.webp" target="_blank" rel="noopener">查看原图</a>
+<form method="dialog"><button type="submit" autofocus>关闭</button></form>
+</div>
+</div>
+<img src="./guide.webp" width="1672" height="941" loading="lazy" alt="Online SQL 五步使用指南。查看表与字段，载入示例或导入 SQL，编辑并补全，运行查询，下载 CSV。">
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.min.js"></script>
@@ -118,6 +139,12 @@ function initialize(db) {
   db.run("COMMIT");
 }
 const byId = id => document.getElementById(id);
+const guideDialog = byId("guide-dialog");
+byId("open-guide").addEventListener("click", event => {
+  if (typeof guideDialog.showModal !== "function" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  guideDialog.showModal();
+});
 const query = byId("query");
 const selector = byId("examples");
 const status = byId("status");
