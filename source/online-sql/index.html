@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.min.css">
 <style>
 :root{--paper:#f3f6f1;--panel:#fbfdf9;--ink:#263a33;--muted:#536b61;--line:#d6e2d8;--green:#235947;--wash:#e7f0e8;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}a{color:var(--green)}button,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 12px}button{cursor:pointer}button:hover,select:hover{background:var(--wash)}button:disabled{opacity:.6;cursor:wait}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #337d62;outline-offset:3px}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green)}button,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 12px}button{cursor:pointer}button:hover,select:hover{background:var(--wash)}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #337d62;outline-offset:3px}
 header{border-bottom:1px solid var(--line);background:var(--panel)}header div,main{max-width:1250px;margin:auto}header div{padding:14px 26px;display:flex;justify-content:space-between;align-items:center}header a{text-decoration:none;font-weight:650}header span{color:var(--muted);font-size:.86rem}
 main{padding:30px 26px 48px}.intro{margin-bottom:22px}h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.04em}h2{margin:0;font-size:1rem}p{margin:8px 0;line-height:1.65;color:var(--muted)}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.sidebar{padding:17px}.sidebar p,.help,.note{font-size:.82rem}.tables{display:grid;gap:7px;margin:12px 0}.tables button{text-align:left;font: .84rem Consolas,monospace;overflow-wrap:anywhere}.tables small{display:block;color:var(--muted);font: .75rem system-ui;margin-top:3px}
-.toolbar,.result-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:100%}.run{background:var(--green);color:#fff;border-color:var(--green);margin-left:auto}.run:hover{background:#174b39}.editor,.CodeMirror{background:#f9fbf8;color:#243c33;font:14px/1.55 Consolas,"Microsoft YaHei",monospace;height:268px}.editor{width:100%;display:block;border:0;padding:13px;resize:vertical}.CodeMirror-gutters{background:#eef4ee;border-color:var(--line)}.CodeMirror-linenumber{color:#587268}.CodeMirror .cm-keyword{color:#285c86;font-weight:600}.CodeMirror .cm-string{color:#875233}.CodeMirror .cm-number{color:#6c4980}.CodeMirror .cm-comment{color:#51765d}.CodeMirror-focused .CodeMirror-selected{background:#d7e8df}.help{padding:7px 15px;border-top:1px solid var(--line);color:var(--muted)}.result-head{border-top:1px solid var(--line);justify-content:space-between}.status{font-size:.83rem;color:var(--muted)}.status.error{color:#9a3528}.output{max-height:410px;overflow:auto}.output p{padding:0 15px}.output table{border-collapse:collapse;width:100%;font:13px/1.5 Consolas,"Microsoft YaHei",monospace;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--wash)}tr:nth-child(even){background:#f4f8f3}.note{margin-top:12px}.notice{background:#fdf0dc;padding:12px 15px;color:#764722}
+.toolbar,.result-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:100%}.run{background:var(--green);color:#fff;border-color:var(--green);margin-left:auto}.run:hover{background:#174b39}.editor,.CodeMirror{background:#fff;color:#243c33;font:14px/1.55 Consolas,"Microsoft YaHei",monospace;height:268px}.editor{width:100%;display:block;border:0;padding:13px;resize:vertical}.CodeMirror-gutters{background:#fff;border-color:var(--line)}.CodeMirror-linenumber{color:#587268}.CodeMirror .cm-keyword{color:#285c86;font-weight:600}.CodeMirror .cm-string{color:#875233}.CodeMirror .cm-number{color:#6c4980}.CodeMirror .cm-comment{color:#51765d}.CodeMirror-focused .CodeMirror-selected{background:#d7e8df}.help{padding:7px 15px;border-top:1px solid var(--line);color:var(--muted)}.result-head{border-top:1px solid var(--line);justify-content:space-between}.result-head .status{flex:1}.status{font-size:.83rem;color:var(--muted)}.status.error{color:#9a3528}.output{max-height:410px;overflow:auto}.output p{padding:0 15px}.output table{border-collapse:collapse;width:100%;font:13px/1.5 Consolas,"Microsoft YaHei",monospace;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--wash)}tr:nth-child(even){background:#f4f8f3}.note{margin-top:12px}.notice{background:#fdf0dc;padding:12px 15px;color:#764722}
 @media(max-width:740px){main{padding:22px 14px}header div{padding:12px 15px}.layout{grid-template-columns:1fr}.sidebar{order:2}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}.run{margin-left:0}.toolbar{padding:10px}.toolbar select{width:100%}}
 /* Database tree, editor, and spreadsheet-style result grid */
 main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px}
@@ -25,7 +25,7 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 .tables .schema-name{flex:1;overflow-wrap:anywhere}.tables .open-table{padding:2px 6px;font:11px system-ui;border-radius:5px}
 .column-list{padding:0 12px 6px 28px;list-style:none;margin:0}.column-list li{display:flex;justify-content:space-between;gap:6px;padding:4px 0;font:11px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
 .column-list code{color:var(--ink)}.db-label{padding:8px 13px;font:12px Consolas,monospace;color:var(--muted)}
-.editor-heading{padding:11px 15px;border-bottom:1px solid var(--line);font:600 13px Consolas,monospace;background:#edf4ed}.editor,.CodeMirror{height:280px}
+.editor,.CodeMirror{height:280px}
 .result-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:7px 13px;border-bottom:1px solid var(--line);background:#f0f5ee}
 .result-tabs[hidden]{display:none}.result-tabs button{padding:4px 10px;font-size:12px}.result-tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
 .output th,.output td{border-right:1px solid var(--line);padding:7px 11px}.output th:last-child,.output td:last-child{border-right:none}
@@ -48,18 +48,16 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 <p>金额单位为亿元。<code>data_source</code> 标记数据来源。</p>
 </aside>
 <section class="panel" aria-label="SQL 编辑器和查询结果">
-<div class="toolbar"><label for="examples">示例</label><select id="examples" aria-label="选择查询示例"></select><button type="button" id="reset">恢复样本</button><button type="button" class="run" id="run" disabled>运行 SQL</button></div>
-<div class="editor-heading">Query 1.sql</div>
+<div class="toolbar"><label for="examples">示例</label><select id="examples" aria-label="选择查询示例"></select><button type="button" id="import-sql">导入 .sql</button><input type="file" id="sql-file" accept=".sql,text/plain,application/sql" aria-label="选择 SQL 文件" hidden><button type="button" id="reset">恢复样本</button><button type="button" class="run" id="run" disabled>运行 SQL</button></div>
 <textarea class="editor" id="query" aria-label="SQL 编辑器" spellcheck="false" autocapitalize="off"></textarea>
 <div class="help">Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + Space 补全关键字、表名与字段 · 支持选中后运行</div>
-<div class="result-head"><h2>查询结果</h2><span id="status" class="status" role="status" aria-live="polite">正在加载数据库…</span></div>
+<div class="result-head"><h2>查询结果</h2><span id="status" class="status" role="status" aria-live="polite">正在加载数据库…</span><button type="button" id="export-csv" disabled>下载 CSV</button></div>
 <div class="result-tabs" id="result-tabs" hidden aria-label="结果集"></div>
 <div class="output" id="output"><p>运行查询后在这里查看结果。</p></div>
 </section>
 </div>
 <section class="panel comments" aria-labelledby="comments-title">
 <h2 id="comments-title">评论</h2>
-<p>访客可查看评论，使用 GitHub 登录后可以留言。 <a href="https://github.com/Sifanio/sifanio.github.io/discussions">打开 GitHub Discussions</a></p>
 <div class="giscus"></div>
 <script src="https://giscus.app/client.js"
         data-repo="Sifanio/sifanio.github.io"
@@ -125,6 +123,8 @@ const selector = byId("examples");
 const status = byId("status");
 const output = byId("output");
 const runButton = byId("run");
+const csvButton = byId("export-csv");
+let activeResult = null;
 const version = "sifanio-online-sql-v2";
 let db;
 let SQL;
@@ -147,6 +147,38 @@ function put(sql) {
   else query.value = sql;
 }
 selector.addEventListener("change", () => put(examples[selector.value]));
+const sqlFile = byId("sql-file");
+const importButton = byId("import-sql");
+importButton.addEventListener("click", () => sqlFile.click());
+sqlFile.addEventListener("change", async () => {
+  const file = sqlFile.files[0];
+  sqlFile.value = "";
+  if (!file) return;
+  importButton.disabled = true;
+  try {
+    put(await readSqlFile(file));
+    if (editor) editor.focus();
+    else query.focus();
+    show("已导入 " + file.name + "，确认后点击运行 SQL。");
+  } catch (error) {
+    show(error.message, true);
+  } finally {
+    importButton.disabled = false;
+  }
+});
+csvButton.addEventListener("click", () => {
+  if (!activeResult) return;
+  const {set,index} = activeResult;
+  const blob = new Blob([resultCsv(set)], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const download = document.createElement("a");
+  download.href = url;
+  download.download = "online-sql-result-" + (index+1) + ".csv";
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 function quoteIdentifier(name) {
   return '"' + name.replace(/"/g,'""') + '"';
 }
@@ -242,7 +274,45 @@ function persist() {
     return true;
   } catch { return false; }
 }
+async function readSqlFile(file) {
+  if (!/\.sql$/i.test(file.name)) throw new Error("请选择扩展名为 .sql 的文件。");
+  if (file.size > 5 * 1024 * 1024) throw new Error("请导入小于 5 MB 的 SQL 文件。");
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch {
+    throw new Error("无法读取这个 SQL 文件。");
+  }
+  let encoding = "utf-8";
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) encoding = "utf-16le";
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) encoding = "utf-16be";
+  let sql;
+  try {
+    sql = new TextDecoder(encoding, {fatal:true}).decode(bytes);
+  } catch {
+    try {
+      sql = new TextDecoder("gb18030", {fatal:true}).decode(bytes);
+    } catch {
+      throw new Error("无法识别文件编码，请将 SQL 文件另存为 UTF-8 后再导入。");
+    }
+  }
+  if (!sql.trim() || sql.includes("\0")) throw new Error("SQL 文件为空，或包含非文本内容。");
+  return sql;
+}
+function resultCsv(set) {
+  const cell = value => {
+    if (value === null) return '""';
+    if (value instanceof Uint8Array) value = "0x" + Array.from(value,b=>b.toString(16).padStart(2,"0")).join("");
+    // Keep text that resembles a spreadsheet formula inert when opening the CSV.
+    if (typeof value === "string" && /^(?:[\t\r\n]|[\s\uFEFF]*[=+\-@＝＋－＠])/.test(value)) value = "'" + value;
+    return '"' + String(value).replace(/"/g,'""') + '"';
+  };
+  const lines = [set.columns, ...set.values].map(row=>row.map(cell).join(","));
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
+}
 function results(sets) {
+  activeResult = null;
+  csvButton.disabled = true;
   const tabs = byId("result-tabs");
   tabs.replaceChildren();
   tabs.hidden = sets.length < 2;
@@ -254,6 +324,8 @@ function results(sets) {
     return;
   }
   const render = (set,index) => {
+    activeResult = {set,index};
+    csvButton.disabled = false;
     output.replaceChildren();
     const table = document.createElement("table");
     table.setAttribute("aria-label","结果 " + (index+1));
@@ -305,6 +377,8 @@ function run() {
     show((sets.length ? count + " 行" + (capped ? "（每组最多显示 500 行）" : "") : "执行成功") +
       " · " + Math.round(performance.now()-started) + " ms" + (saved === "pending" ? " · 事务进行中，提交后保存" : saved ? "" : " · 数据仅保留在本次会话"));
   } catch (error) {
+    activeResult = null;
+    csvButton.disabled = true;
     output.replaceChildren();
     byId("result-tabs").replaceChildren();
     byId("result-tabs").hidden = true;
