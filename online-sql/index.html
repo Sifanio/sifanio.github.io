@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Online SQL | Sifanio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.min.css">
+<style>
+:root{--paper:#f3f6f1;--panel:#fbfdf9;--ink:#263a33;--muted:#536b61;--line:#d6e2d8;--green:#235947;--wash:#e7f0e8;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green)}button,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 12px}button{cursor:pointer}button:hover,select:hover{background:var(--wash)}button:disabled{opacity:.6;cursor:wait}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #337d62;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}header div,main{max-width:1250px;margin:auto}header div{padding:14px 26px;display:flex;justify-content:space-between;align-items:center}header a{text-decoration:none;font-weight:650}header span{color:var(--muted);font-size:.86rem}
+main{padding:30px 26px 48px}.intro{margin-bottom:22px}h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.04em}h2{margin:0;font-size:1rem}p{margin:8px 0;line-height:1.65;color:var(--muted)}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.sidebar{padding:17px}.sidebar p,.help,.note{font-size:.82rem}.tables{display:grid;gap:7px;margin:12px 0}.tables button{text-align:left;font: .84rem Consolas,monospace;overflow-wrap:anywhere}.tables small{display:block;color:var(--muted);font: .75rem system-ui;margin-top:3px}
+.toolbar,.result-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:100%}.run{background:var(--green);color:#fff;border-color:var(--green);margin-left:auto}.run:hover{background:#174b39}.editor,.CodeMirror{background:#f9fbf8;color:#243c33;font:14px/1.55 Consolas,"Microsoft YaHei",monospace;height:268px}.editor{width:100%;display:block;border:0;padding:13px;resize:vertical}.CodeMirror-gutters{background:#eef4ee;border-color:var(--line)}.CodeMirror-linenumber{color:#587268}.CodeMirror .cm-keyword{color:#285c86;font-weight:600}.CodeMirror .cm-string{color:#875233}.CodeMirror .cm-number{color:#6c4980}.CodeMirror .cm-comment{color:#51765d}.CodeMirror-focused .CodeMirror-selected{background:#d7e8df}.help{padding:7px 15px;border-top:1px solid var(--line);color:var(--muted)}.result-head{border-top:1px solid var(--line);justify-content:space-between}.status{font-size:.83rem;color:var(--muted)}.status.error{color:#9a3528}.output{max-height:410px;overflow:auto}.output p{padding:0 15px}.output table{border-collapse:collapse;width:100%;font:13px/1.5 Consolas,"Microsoft YaHei",monospace;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--wash)}tr:nth-child(even){background:#f4f8f3}.note{margin-top:12px}.notice{background:#fdf0dc;padding:12px 15px;color:#764722}
+@media(max-width:740px){main{padding:22px 14px}header div{padding:12px 15px}.layout{grid-template-columns:1fr}.sidebar{order:2}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}.run{margin-left:0}.toolbar{padding:10px}.toolbar select{width:100%}}
+</style>
+</head>
+<body>
+<header><div><a href="/">← Sifanio 博客</a><span>SQLite · 浏览器本地执行</span></div></header>
+<main>
+<section class="intro"><h1>Online SQL</h1><p>用上市公司财务样本练习查询、联表、ROE 排名和预警分析。</p></section>
+<div class="layout">
+<aside class="panel sidebar" aria-label="数据库结构">
+<h2>数据表</h2><p>点击查看表内数据。</p><div class="tables" id="tables"></div>
+<p>15 家公司、5 个年度、75 条财务记录。2025 年 10 条来自课程报告，其余 65 条为模拟数据。</p>
+<p>金额单位为亿元。<code>data_source</code> 标记数据来源。</p>
+</aside>
+<section class="panel" aria-label="SQL 编辑器和查询结果">
+<div class="toolbar"><label for="examples">示例</label><select id="examples" aria-label="选择查询示例"></select><button type="button" id="reset">恢复样本</button><button type="button" class="run" id="run" disabled>运行 SQL</button></div>
+<textarea class="editor" id="query" aria-label="SQL 编辑器" spellcheck="false" autocapitalize="off"></textarea>
+<div class="help">Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + Space 补全 · 支持选中后运行</div>
+<div class="result-head"><h2>查询结果</h2><span id="status" class="status" role="status" aria-live="polite">正在加载数据库…</span></div>
+<div class="output" id="output"><p>运行查询后在这里查看结果。</p></div>
+</section>
+</div>
+<p class="note">数据库改动会尽量保存在当前浏览器。在线编辑器使用 SQLite，课程脚本使用 MySQL 8，部分建表语法有差异。</p>
+<noscript><p class="notice">请启用 JavaScript 以运行 SQL。</p></noscript>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/sql-hint.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/sql-wasm.js"></script>
+<script>
+"use strict";
+const seed = {"companies":[[1,"600519","Kweichow Moutai","Baijiu"],[2,"000858","Wuliangye","Baijiu"],[3,"000568","Luzhou Laojiao","Baijiu"],[4,"600809","Shanxi Fenjiu","Baijiu"],[5,"002304","Yanghe","Baijiu"],[6,"601398","ICBC","Banking"],[7,"601939","China Construction Bank","Banking"],[8,"600036","China Merchants Bank","Banking"],[9,"601288","Agricultural Bank of China","Banking"],[10,"601166","Industrial Bank","Banking"],[11,"000002","China Vanke","Real Estate"],[12,"600048","Poly Developments","Real Estate"],[13,"001979","China Merchants Shekou","Real Estate"],[14,"600383","Gemdale","Real Estate"],[15,"601155","Seazen Holdings","Real Estate"]],"periods":[[1,2021,"FY","2021-12-31"],[2,2022,"FY","2022-12-31"],[3,2023,"FY","2023-12-31"],[4,2024,"FY","2024-12-31"],[5,2025,"FY","2025-12-31"]],"finances":[[111,1,1,1322.56,669.21,2180.43,409.64,"simulated"],[112,1,2,1472.6,745.14,2427.8,456.11,"simulated"],[113,1,3,1627.17,823.35,2682.63,503.98,"simulated"],[114,1,4,1786.27,903.85,2944.93,553.26,"simulated"],[61,1,5,1850.0,936.1,3050,573,"course_sample"],[121,2,1,669.76,253.34,1441.44,407.68,"simulated"],[122,2,2,758.68,286.98,1632.82,461.81,"simulated"],[123,2,3,780.57,295.26,1679.93,475.13,"simulated"],[124,2,4,872.87,330.17,1878.58,531.31,"simulated"],[64,2,5,920.0,348.0,1980,560,"course_sample"],[131,3,1,238.64,100.27,503.95,155.63,"simulated"],[132,3,2,251.7,105.76,531.54,164.15,"simulated"],[133,3,3,288.22,121.11,608.67,187.97,"simulated"],[134,3,4,300.1,126.1,633.76,195.72,"simulated"],[63,3,5,322.0,135.3,680,210,"course_sample"],[141,4,1,309.38,102.12,422.36,113.89,"simulated"],[142,4,2,332.4,109.72,453.78,122.36,"simulated"],[143,4,3,354.41,116.99,483.84,130.46,"simulated"],[144,4,4,375.42,123.92,512.53,138.2,"simulated"],[62,4,5,410.2,135.4,560,151,"course_sample"],[151,5,1,263.17,63.16,417.57,119.3,"simulated"],[152,5,2,287.75,69.06,456.57,130.45,"simulated"],[153,5,3,312.34,74.96,495.57,141.59,"simulated"],[154,5,4,336.92,80.86,534.58,152.74,"simulated"],[155,5,5,361.5,86.76,573.58,163.88,"simulated"],[161,6,1,6148.11,2645.12,366026.75,334571.33,"simulated"],[162,6,2,6845.6,2945.2,407552.0,372528.0,"simulated"],[163,6,3,7564.15,3254.34,450330.62,411630.34,"simulated"],[164,6,4,8303.75,3572.54,494362.62,451878.34,"simulated"],[69,6,5,8600.0,3700.0,512000,468000,"course_sample"],[171,7,1,3199.56,1357.72,172536.0,156520.0,"simulated"],[172,7,2,3624.36,1537.98,195443.47,177301.04,"simulated"],[173,7,3,3728.93,1582.36,201082.18,182416.32,"simulated"],[174,7,4,4169.87,1769.47,224859.91,203986.84,"simulated"],[175,7,5,4236.78,1797.86,228468.0,207260.0,"simulated"],[181,8,1,2501.23,1100.54,90044.14,81669.66,"simulated"],[182,8,2,2638.14,1160.78,94973.15,86140.25,"simulated"],[183,8,3,3020.98,1329.23,108755.14,98640.46,"simulated"],[184,8,4,3145.5,1384.02,113238.0,102706.4,"simulated"],[65,8,5,3375.0,1485.0,121500,110200,"course_sample"],[191,9,1,3669.22,1625.32,202881.95,184026.75,"simulated"],[192,9,2,3942.25,1746.26,217978.23,197720.03,"simulated"],[193,9,3,4203.36,1861.92,232416.0,210816.0,"simulated"],[194,9,4,4452.56,1972.31,246195.26,223314.66,"simulated"],[195,9,5,4689.86,2077.42,259316.0,235216.0,"simulated"],[201,10,1,3579.14,1614.12,200010.72,181413.23,"simulated"],[202,10,2,3913.45,1764.89,218693.04,198358.42,"simulated"],[203,10,3,4247.77,1915.66,237375.36,215303.62,"simulated"],[204,10,4,4582.08,2066.43,256057.68,232248.81,"simulated"],[205,10,5,4916.4,2217.2,274740.0,249194.0,"simulated"],[211,11,1,1751.5,-160.85,9150.67,7041.73,"simulated"],[212,11,2,1950.2,-179.1,10188.8,7840.6,"simulated"],[213,11,3,2154.9,-197.9,11258.27,8663.59,"simulated"],[214,11,4,2365.6,-217.25,12359.07,9510.69,"simulated"],[75,11,5,2450.0,-225.0,12800,9850,"course_sample"],[221,12,1,2271.36,37.86,10046.4,7454.72,"simulated"],[222,12,2,2572.93,42.88,11380.25,8444.48,"simulated"],[223,12,3,2647.16,44.12,11708.58,8688.11,"simulated"],[224,12,4,2960.18,49.34,13093.11,9715.47,"simulated"],[71,12,5,3120.0,52.0,13800,10240,"course_sample"],[231,13,1,1225.79,28.9,5728.73,4179.83,"simulated"],[232,13,2,1292.89,30.49,6042.32,4408.63,"simulated"],[233,13,3,1480.5,34.91,6919.15,5048.39,"simulated"],[234,13,4,1541.53,36.35,7204.36,5256.48,"simulated"],[235,13,5,1594.46,37.6,7451.72,5436.96,"simulated"],[241,14,1,814.54,9.05,2941.41,2202.29,"simulated"],[242,14,2,875.15,9.72,3160.28,2366.16,"simulated"],[243,14,3,933.12,10.37,3369.6,2522.88,"simulated"],[244,14,4,988.44,10.98,3569.37,2672.45,"simulated"],[74,14,5,1080.0,12.0,3900,2920,"course_sample"],[251,15,1,617.58,5.97,2526.45,1972.04,"simulated"],[252,15,2,675.26,6.52,2762.44,2156.24,"simulated"],[253,15,3,732.95,7.08,2998.43,2340.44,"simulated"],[254,15,4,790.63,7.64,3234.41,2524.64,"simulated"],[73,15,5,880.0,8.5,3600,2810,"course_sample"]]};
+const schema = {
+  company: ["company_id","stock_code","name","industry"],
+  report_period: ["period_id","report_year","period_type","end_date"],
+  fin_data: ["fin_id","company_id","period_id","revenue","net_profit","total_assets","total_liabilities","data_source"],
+  warn_rule: ["rule_id","rule_name","indicator","comparison","threshold"],
+  v_fin_metrics: ["company_id","stock_code","name","industry","report_year","data_source","revenue","net_profit","roe_pct","debt_ratio_pct"]
+};
+const examples = {
+  "报告样本：2025 年 ROE": "SELECT name, industry, ROUND(roe_pct, 1) AS roe_pct\nFROM v_fin_metrics\nWHERE report_year = 2025 AND data_source = 'course_sample'\nORDER BY roe_pct DESC;",
+  "行业：平均 ROE": "SELECT industry, COUNT(roe_pct) AS sample_size,\n       ROUND(AVG(roe_pct), 1) AS avg_roe_pct\nFROM v_fin_metrics\nWHERE report_year = 2025 AND data_source = 'course_sample'\nGROUP BY industry\nORDER BY avg_roe_pct DESC;",
+  "排名：行业内 ROE": "SELECT name, industry, ROUND(roe_pct, 1) AS roe_pct,\n       RANK() OVER (PARTITION BY industry ORDER BY roe_pct DESC) AS industry_rank\nFROM v_fin_metrics\nWHERE report_year = 2025 AND data_source = 'course_sample'\nORDER BY roe_pct DESC;",
+  "趋势：2021—2025 营收": "SELECT report_year, name, revenue, data_source\nFROM v_fin_metrics\nWHERE stock_code = '600519'\nORDER BY report_year;",
+  "统计：数据来源": "SELECT data_source, COUNT(*) AS rows\nFROM fin_data\nGROUP BY data_source;",
+  "预警：负 ROE 和负债率": "WITH metrics AS (\n  SELECT name, 'ROE' AS indicator, roe_pct AS value\n  FROM v_fin_metrics WHERE report_year = 2025 AND data_source = 'course_sample'\n  UNION ALL\n  SELECT name, 'Debt ratio', debt_ratio_pct\n  FROM v_fin_metrics WHERE report_year = 2025 AND data_source = 'course_sample'\n)\nSELECT m.name, w.rule_name, ROUND(m.value, 1) AS value_pct, w.threshold\nFROM metrics m JOIN warn_rule w ON w.indicator = m.indicator\nWHERE (w.comparison = '<' AND m.value < w.threshold)\n   OR (w.comparison = '>' AND m.value > w.threshold)\nORDER BY w.rule_id, m.name;"
+};
+function initialize(db) {
+  db.run("PRAGMA foreign_keys=ON; CREATE TABLE company(company_id INTEGER PRIMARY KEY, stock_code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, industry TEXT NOT NULL); CREATE TABLE report_period(period_id INTEGER PRIMARY KEY, report_year INTEGER NOT NULL, period_type TEXT NOT NULL, end_date TEXT NOT NULL, UNIQUE(report_year, period_type)); CREATE TABLE fin_data(fin_id INTEGER PRIMARY KEY, company_id INTEGER NOT NULL REFERENCES company, period_id INTEGER NOT NULL REFERENCES report_period, revenue NUMERIC NOT NULL CHECK(revenue >= 0), net_profit NUMERIC NOT NULL, total_assets NUMERIC NOT NULL CHECK(total_assets > 0), total_liabilities NUMERIC NOT NULL CHECK(total_liabilities >= 0), data_source TEXT NOT NULL DEFAULT 'user_entry', UNIQUE(company_id, period_id)); CREATE TABLE warn_rule(rule_id INTEGER PRIMARY KEY, rule_name TEXT NOT NULL, indicator TEXT NOT NULL, comparison TEXT NOT NULL CHECK(comparison IN ('<','>')), threshold NUMERIC NOT NULL); CREATE VIEW v_fin_metrics AS SELECT c.company_id, c.stock_code, c.name, c.industry, p.report_year, f.data_source, f.revenue, f.net_profit, 100.0*f.net_profit/NULLIF(f.total_assets-f.total_liabilities,0) AS roe_pct, 100.0*f.total_liabilities/NULLIF(f.total_assets,0) AS debt_ratio_pct FROM fin_data f JOIN company c ON f.company_id=c.company_id JOIN report_period p ON f.period_id=p.period_id;");
+  const insert = (table, rows) => {
+    const marks = rows[0].map(() => "?").join(",");
+    for (const row of rows) db.run("INSERT INTO " + table + " VALUES (" + marks + ")", row);
+  };
+  db.run("BEGIN");
+  insert("company",seed.companies);
+  insert("report_period",seed.periods);
+  insert("fin_data",seed.finances);
+  insert("warn_rule",[[1,"Negative ROE","ROE","<",0],[2,"High debt ratio","Debt ratio",">",70]]);
+  db.run("COMMIT");
+}
+const byId = id => document.getElementById(id);
+const query = byId("query");
+const selector = byId("examples");
+const status = byId("status");
+const output = byId("output");
+const runButton = byId("run");
+const version = "sifanio-online-sql-v1";
+let db;
+let SQL;
+for (const name of Object.keys(examples)) selector.add(new Option(name, name));
+const initial = Object.values(examples)[0];
+query.value = initial;
+const editor = window.CodeMirror ? CodeMirror.fromTextArea(query, {
+  mode:"text/x-sql", lineNumbers:true, indentUnit:2, lineWrapping:true,
+  extraKeys: {"Ctrl-Space":"autocomplete","Cmd-Space":"autocomplete","Ctrl-Enter":run,"Cmd-Enter":run},
+  hintOptions:{tables:schema, completeSingle:false}
+}) : null;
+if (editor) editor.on("inputRead", (cm, change) => {
+  if (change.origin === "+input" && /[a-zA-Z_.]$/.test(change.text.join("")) && !cm.state.completionActive) cm.showHint();
+});
+query.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); run(); }
+});
+function put(sql) {
+  if (editor) editor.setValue(sql);
+  else query.value = sql;
+}
+selector.addEventListener("change", () => put(examples[selector.value]));
+for (const [table,columns] of Object.entries(schema)) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = table;
+  button.title = columns.join(", ");
+  const info = document.createElement("small");
+  info.textContent = table.startsWith("v_") ? "视图" : columns.length + " 列";
+  button.append(info);
+  button.addEventListener("click", () => { put("SELECT * FROM " + table + " LIMIT 25;"); run(); });
+  byId("tables").append(button);
+}
+function show(message, error=false) {
+  status.classList.toggle("error", error);
+  status.textContent = message;
+}
+function persist() {
+  try {
+    const bytes = db.export();
+    db.run("PRAGMA foreign_keys=ON");
+    let raw = "";
+    for (let i=0; i<bytes.length; i+=8192) raw += String.fromCharCode(...bytes.subarray(i,i+8192));
+    localStorage.setItem(version, btoa(raw));
+    return true;
+  } catch { return false; }
+}
+function results(sets) {
+  output.replaceChildren();
+  if (!sets.length) {
+    const message = document.createElement("p");
+    message.textContent = "语句已执行，未返回结果集。";
+    output.append(message);
+  }
+  for (const set of sets) {
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const key of set.columns) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = key;
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const values of set.values.slice(0,500)) {
+      const row = body.insertRow();
+      for (const value of values) row.insertCell().textContent = value === null ? "NULL" : String(value);
+    }
+    output.append(table);
+  }
+}
+function run() {
+  if (!db) return;
+  const sql = editor ? editor.getSelection() || editor.getValue() : (query.value.slice(query.selectionStart, query.selectionEnd) || query.value);
+  if (!sql.trim()) { show("请输入 SQL。", true); return; }
+  try {
+    const started = performance.now();
+    const sets = db.exec(sql);
+    results(sets);
+    const count = sets.reduce((sum,set) => sum + set.values.length,0);
+    const capped = sets.some(set => set.values.length > 500);
+    const saved = persist();
+    show((sets.length ? count + " 行" + (capped ? "（每组最多显示 500 行）" : "") : "执行成功") +
+      " · " + Math.round(performance.now()-started) + " ms" + (saved ? "" : " · 数据仅保留在本次会话"));
+  } catch (error) {
+    output.replaceChildren();
+    show(error.message, true);
+  }
+}
+function restore() {
+  if (db) db.close();
+  db = new SQL.Database();
+  initialize(db);
+}
+runButton.addEventListener("click", run);
+byId("reset").addEventListener("click", () => {
+  if (!SQL || !window.confirm("恢复课程样本并清除当前浏览器中对此练习库的修改？")) return;
+  restore();
+  selector.selectedIndex = 0;
+  put(initial);
+  run();
+});
+(async () => {
+  try {
+    SQL = await initSqlJs({locateFile:file=>"https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/"+file});
+    try {
+      const raw = localStorage.getItem(version);
+      if (raw) db = new SQL.Database(Uint8Array.from(atob(raw),char=>char.charCodeAt(0)));
+    } catch { /* A new practice database can still run when local storage is unavailable. */ }
+    if (!db) restore();
+    db.run("PRAGMA foreign_keys=ON");
+    runButton.disabled = false;
+    run();
+  } catch {
+    show("数据库组件加载失败，请刷新页面后重试。",true);
+  }
+})();
+</script>
+</body>
+</html>
