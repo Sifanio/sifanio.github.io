@@ -23,7 +23,7 @@ function enhanceLayout() {
 
   const summary = document.createElement('p');
   summary.className = 'sifanio-hero-summary';
-  summary.textContent = '记录编程、数据分析，也分享原创短片。';
+  summary.textContent = '记录编程与数据分析。';
 
   const actions = document.createElement('div');
   actions.className = 'sifanio-hero-actions';
