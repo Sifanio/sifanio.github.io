@@ -34,6 +34,7 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 .CodeMirror-hints{background:#fbfdf9;border:1px solid #c0d4c5;box-shadow:0 5px 16px #24433223;font:13px Consolas,monospace}
 .CodeMirror-hint{padding:4px 8px;color:#243c33}.CodeMirror-hint-active{background:var(--green);color:white}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.sidebar h2{padding:10px 13px}.editor,.CodeMirror{height:240px}}
+.comments{margin-top:22px;padding:18px}.comments p{font-size:.86rem}.giscus{margin-top:14px}
 </style>
 </head>
 <body>
@@ -56,7 +57,28 @@ main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px
 <div class="output" id="output"><p>运行查询后在这里查看结果。</p></div>
 </section>
 </div>
-<p class="note">支持 SQLite 的查询、建表、插入、更新、删除和事务。提交后的数据库改动保存在当前浏览器，课程 MySQL 8 的专用语法需在 MySQL 环境执行。</p>
+<section class="panel comments" aria-labelledby="comments-title">
+<h2 id="comments-title">评论</h2>
+<p>访客可查看评论，使用 GitHub 登录后可以留言。</p>
+<div class="giscus"></div>
+<script src="https://giscus.app/client.js"
+        data-repo="Sifanio/sifanio.github.io"
+        data-repo-id="R_kgDOLBKY1Q"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOLBKY1c4DGe7Y"
+        data-mapping="specific"
+        data-term="Online SQL 留言"
+        data-strict="1"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+<noscript><p><a href="https://github.com/Sifanio/sifanio.github.io/discussions">在 GitHub Discussions 查看留言</a></p></noscript>
+</section>
 <noscript><p class="notice">请启用 JavaScript 以运行 SQL。</p></noscript>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
