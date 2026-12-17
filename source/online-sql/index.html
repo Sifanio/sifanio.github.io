@@ -15,6 +15,25 @@ main{padding:30px 26px 48px}.intro{margin-bottom:22px}h1{margin:0 0 8px;font-siz
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.sidebar{padding:17px}.sidebar p,.help,.note{font-size:.82rem}.tables{display:grid;gap:7px;margin:12px 0}.tables button{text-align:left;font: .84rem Consolas,monospace;overflow-wrap:anywhere}.tables small{display:block;color:var(--muted);font: .75rem system-ui;margin-top:3px}
 .toolbar,.result-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:100%}.run{background:var(--green);color:#fff;border-color:var(--green);margin-left:auto}.run:hover{background:#174b39}.editor,.CodeMirror{background:#f9fbf8;color:#243c33;font:14px/1.55 Consolas,"Microsoft YaHei",monospace;height:268px}.editor{width:100%;display:block;border:0;padding:13px;resize:vertical}.CodeMirror-gutters{background:#eef4ee;border-color:var(--line)}.CodeMirror-linenumber{color:#587268}.CodeMirror .cm-keyword{color:#285c86;font-weight:600}.CodeMirror .cm-string{color:#875233}.CodeMirror .cm-number{color:#6c4980}.CodeMirror .cm-comment{color:#51765d}.CodeMirror-focused .CodeMirror-selected{background:#d7e8df}.help{padding:7px 15px;border-top:1px solid var(--line);color:var(--muted)}.result-head{border-top:1px solid var(--line);justify-content:space-between}.status{font-size:.83rem;color:var(--muted)}.status.error{color:#9a3528}.output{max-height:410px;overflow:auto}.output p{padding:0 15px}.output table{border-collapse:collapse;width:100%;font:13px/1.5 Consolas,"Microsoft YaHei",monospace;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--wash)}tr:nth-child(even){background:#f4f8f3}.note{margin-top:12px}.notice{background:#fdf0dc;padding:12px 15px;color:#764722}
 @media(max-width:740px){main{padding:22px 14px}header div{padding:12px 15px}.layout{grid-template-columns:1fr}.sidebar{order:2}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}.run{margin-left:0}.toolbar{padding:10px}.toolbar select{width:100%}}
+/* Database tree, editor, and spreadsheet-style result grid */
+main{max-width:1440px}.layout{grid-template-columns:240px minmax(0,1fr);gap:16px}
+.sidebar{padding:0}.sidebar h2{padding:14px 15px;border-bottom:1px solid var(--line)}.sidebar p{padding:0 13px}
+.tables{display:block;margin:7px 0}.tables details{border-bottom:1px solid #e6eee7}
+.tables summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 10px;font:13px Consolas,monospace}
+.tables summary::-webkit-details-marker{display:none}.tables summary::before{content:"▸";color:#587268}
+.tables details[open] summary::before{content:"▾"}.tables summary:hover{background:var(--wash)}
+.tables .schema-name{flex:1;overflow-wrap:anywhere}.tables .open-table{padding:2px 6px;font:11px system-ui;border-radius:5px}
+.column-list{padding:0 12px 6px 28px;list-style:none;margin:0}.column-list li{display:flex;justify-content:space-between;gap:6px;padding:4px 0;font:11px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.column-list code{color:var(--ink)}.db-label{padding:8px 13px;font:12px Consolas,monospace;color:var(--muted)}
+.editor-heading{padding:11px 15px;border-bottom:1px solid var(--line);font:600 13px Consolas,monospace;background:#edf4ed}.editor,.CodeMirror{height:280px}
+.result-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:7px 13px;border-bottom:1px solid var(--line);background:#f0f5ee}
+.result-tabs[hidden]{display:none}.result-tabs button{padding:4px 10px;font-size:12px}.result-tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.output th,.output td{border-right:1px solid var(--line);padding:7px 11px}.output th:last-child,.output td:last-child{border-right:none}
+.output .row-number{width:1%;text-align:right;color:#547064;font-variant-numeric:tabular-nums;background:#edf3ed}
+.output .numeric{text-align:right;font-variant-numeric:tabular-nums}.output .null{color:#677b72;font-style:italic}.output tbody tr:hover td{background:#e4efe6}
+.CodeMirror-hints{background:#fbfdf9;border:1px solid #c0d4c5;box-shadow:0 5px 16px #24433223;font:13px Consolas,monospace}
+.CodeMirror-hint{padding:4px 8px;color:#243c33}.CodeMirror-hint-active{background:var(--green);color:white}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.sidebar h2{padding:10px 13px}.editor,.CodeMirror{height:240px}}
 </style>
 </head>
 <body>
@@ -23,15 +42,17 @@ main{padding:30px 26px 48px}.intro{margin-bottom:22px}h1{margin:0 0 8px;font-siz
 <section class="intro"><h1>Online SQL</h1><p>用上市公司财务样本练习查询、联表、ROE 排名和预警分析。</p></section>
 <div class="layout">
 <aside class="panel sidebar" aria-label="数据库结构">
-<h2>数据表</h2><p>点击查看表内数据。</p><div class="tables" id="tables"></div>
+<h2>数据库</h2><div class="db-label">▣ main · SQLite</div><div class="tables" id="tables"></div>
 <p>15 家公司、10 个年度、150 条财务记录。2025 年 10 条来自课程报告，其余 140 条为模拟数据。</p>
 <p>金额单位为亿元。<code>data_source</code> 标记数据来源。</p>
 </aside>
 <section class="panel" aria-label="SQL 编辑器和查询结果">
 <div class="toolbar"><label for="examples">示例</label><select id="examples" aria-label="选择查询示例"></select><button type="button" id="reset">恢复样本</button><button type="button" class="run" id="run" disabled>运行 SQL</button></div>
+<div class="editor-heading">Query 1.sql</div>
 <textarea class="editor" id="query" aria-label="SQL 编辑器" spellcheck="false" autocapitalize="off"></textarea>
 <div class="help">Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + Space 补全关键字、表名与字段 · 支持选中后运行</div>
 <div class="result-head"><h2>查询结果</h2><span id="status" class="status" role="status" aria-live="polite">正在加载数据库…</span></div>
+<div class="result-tabs" id="result-tabs" hidden aria-label="结果集"></div>
 <div class="output" id="output"><p>运行查询后在这里查看结果。</p></div>
 </section>
 </div>
@@ -42,6 +63,8 @@ main{padding:30px 26px 48px}.intro{margin-bottom:22px}h1{margin:0 0 8px;font-siz
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/show-hint.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/hint/sql-hint.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/sql-wasm.js"></script>
 <script>
 "use strict";
@@ -87,7 +110,7 @@ for (const name of Object.keys(examples)) selector.add(new Option(name, name));
 const initial = Object.values(examples)[0];
 query.value = initial;
 const editor = window.CodeMirror ? CodeMirror.fromTextArea(query, {
-  mode:"text/x-sql", lineNumbers:true, indentUnit:2, lineWrapping:true,
+  mode:"text/x-sql", lineNumbers:true, indentUnit:2, lineWrapping:true, matchBrackets:true, autoCloseBrackets:true,
   extraKeys: {"Ctrl-Space":"autocomplete","Cmd-Space":"autocomplete","Ctrl-Enter":run,"Cmd-Enter":run},
   hintOptions:{hint: suggestSql, completeSingle:false}
 }) : null;
@@ -102,16 +125,56 @@ function put(sql) {
   else query.value = sql;
 }
 selector.addEventListener("change", () => put(examples[selector.value]));
-for (const [table,columns] of Object.entries(schema)) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = table;
-  button.title = columns.join(", ");
-  const info = document.createElement("small");
-  info.textContent = table.startsWith("v_") ? "视图" : columns.length + " 列";
-  button.append(info);
-  button.addEventListener("click", () => { put("SELECT * FROM " + table + " LIMIT 25;"); run(); });
-  byId("tables").append(button);
+function quoteIdentifier(name) {
+  return '"' + name.replace(/"/g,'""') + '"';
+}
+function readSchema() {
+  if (!db) return [];
+  const relations = db.exec("SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' UNION SELECT name, type FROM sqlite_temp_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY name");
+  return (relations[0]?.values || []).map(([name,type]) => {
+    const result = db.exec("PRAGMA table_xinfo(" + quoteIdentifier(name) + ")");
+    return {name,type,columns:(result[0]?.values || []).map(row=>({name:row[1],type:row[2] || "—",key:row[5]}))};
+  });
+}
+function renderSchema() {
+  const container = byId("tables");
+  const expanded = new Set([...container.querySelectorAll("details[open]")].map(item=>item.dataset.name));
+  container.replaceChildren();
+  for (const relation of readSchema()) {
+    const details = document.createElement("details");
+    details.dataset.name = relation.name;
+    details.open = expanded.has(relation.name);
+    const summary = document.createElement("summary");
+    const name = document.createElement("span");
+    name.className = "schema-name";
+    name.textContent = relation.name;
+    name.title = relation.type === "view" ? "视图" : "数据表";
+    summary.append(name);
+    const columns = document.createElement("ul");
+    columns.className = "column-list";
+    const data = document.createElement("button");
+    data.className = "open-table";
+    data.type = "button";
+    data.textContent = "查看数据";
+    data.setAttribute("aria-label","查看 " + relation.name + " 数据");
+    data.addEventListener("click", event => {
+      event.preventDefault();
+      put("SELECT * FROM " + quoteIdentifier(relation.name) + " LIMIT 25;");
+      run();
+    });
+    summary.append(data);
+    for (const column of relation.columns) {
+      const row = document.createElement("li");
+      const label = document.createElement("code");
+      label.textContent = column.name;
+      const type = document.createElement("span");
+      type.textContent = column.key ? "PK · " + column.type : column.type;
+      row.append(label,type);
+      columns.append(row);
+    }
+    details.append(summary,columns);
+    container.append(details);
+  }
 }
 function show(message, error=false) {
   status.classList.toggle("error", error);
@@ -120,12 +183,7 @@ function show(message, error=false) {
 function liveTables() {
   if (!db) return schema;
   const tables = Object.create(null);
-  const relations = db.exec("SELECT name FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' UNION SELECT name FROM sqlite_temp_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%'");
-  for (const [name] of relations[0]?.values || []) {
-    const quoted = '"' + name.replace(/"/g,'""') + '"';
-    const columns = db.exec("PRAGMA table_xinfo(" + quoted + ")");
-    tables[name] = (columns[0]?.values || []).map(row => row[1]);
-  }
+  for (const relation of readSchema()) tables[relation.name] = relation.columns.map(column=>column.name);
   return tables;
 }
 function suggestSql(cm, options) {
@@ -163,28 +221,52 @@ function persist() {
   } catch { return false; }
 }
 function results(sets) {
+  const tabs = byId("result-tabs");
+  tabs.replaceChildren();
+  tabs.hidden = sets.length < 2;
   output.replaceChildren();
   if (!sets.length) {
     const message = document.createElement("p");
     message.textContent = "语句已执行，未返回结果集。";
     output.append(message);
+    return;
   }
-  for (const set of sets) {
+  const render = (set,index) => {
+    output.replaceChildren();
     const table = document.createElement("table");
+    table.setAttribute("aria-label","结果 " + (index+1));
     const head = table.createTHead().insertRow();
-    for (const key of set.columns) {
+    for (const key of ["#",...set.columns]) {
       const th = document.createElement("th");
       th.scope = "col";
       th.textContent = key;
+      if (!head.cells.length) th.className = "row-number";
       head.append(th);
     }
     const body = table.createTBody();
-    for (const values of set.values.slice(0,500)) {
+    for (const [rowIndex,values] of set.values.slice(0,500).entries()) {
       const row = body.insertRow();
-      for (const value of values) row.insertCell().textContent = value === null ? "NULL" : String(value);
+      const number = row.insertCell();
+      number.className = "row-number";
+      number.textContent = rowIndex+1;
+      for (const value of values) {
+        const cell = row.insertCell();
+        cell.textContent = value === null ? "NULL" : String(value);
+        if (value === null) cell.className = "null";
+        else if (typeof value === "number") cell.className = "numeric";
+      }
     }
     output.append(table);
-  }
+    for (const [i,button] of [...tabs.children].entries()) button.setAttribute("aria-pressed",String(i===index));
+  };
+  if (sets.length > 1) sets.forEach((set,i) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.textContent = "结果 " + (i+1) + " · " + set.values.length + " 行";
+    tab.addEventListener("click",()=>render(set,i));
+    tabs.append(tab);
+  });
+  render(sets[0],0);
 }
 function run() {
   if (!db) return;
@@ -194,6 +276,7 @@ function run() {
     const started = performance.now();
     const sets = db.exec(sql);
     results(sets);
+    renderSchema();
     const count = sets.reduce((sum,set) => sum + set.values.length,0);
     const capped = sets.some(set => set.values.length > 500);
     const saved = persist();
@@ -201,6 +284,9 @@ function run() {
       " · " + Math.round(performance.now()-started) + " ms" + (saved === "pending" ? " · 事务进行中，提交后保存" : saved ? "" : " · 数据仅保留在本次会话"));
   } catch (error) {
     output.replaceChildren();
+    byId("result-tabs").replaceChildren();
+    byId("result-tabs").hidden = true;
+    renderSchema();
     show(error.message, true);
   }
 }
