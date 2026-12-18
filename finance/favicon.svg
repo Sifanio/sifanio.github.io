@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 账页：一张带折角的纸上画着一条上升的折线 -->
+  <path d="M7 3.5h13l6 6V28a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 28V5a1.5 1.5 0 0 1 1.5-1.5z" fill="#fff" stroke="#1E6E5A" stroke-width="2"/>
+  <path d="M20 3.8v5.7h5.7" fill="none" stroke="#1E6E5A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M10.5 22.5l4.2-5.2 3 2.4 4.8-6.4" fill="none" stroke="#1E6E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22.5" cy="13.3" r="1.7" fill="#00b894"/>
+</svg>
